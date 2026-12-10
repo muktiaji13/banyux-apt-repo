@@ -37,15 +37,14 @@ jobs:
             KEY_ID="$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/ {print $5; exit}')"
             echo "key_id=${KEY_ID}" >> "${GITHUB_OUTPUT}"
           else
-            cat > /tmp/gpg-batch <<EOF
-          %no-protection
-          Key-Type: RSA
-          Key-Length: 4096
-          Name-Real: BANYUX Official Archive Signing Key
-          Name-Email: banyux-dev@mukutist.my.id
-          Expire-Date: 0
-          %commit
-          EOF
+            printf '%s\n' \
+              '%no-protection' \
+              'Key-Type: RSA' \
+              'Key-Length: 4096' \
+              'Name-Real: BANYUX Official Archive Signing Key' \
+              'Name-Email: banyux-dev@mukutist.my.id' \
+              'Expire-Date: 0' \
+              '%commit' > /tmp/gpg-batch
             gpg --batch --generate-key /tmp/gpg-batch
             rm -f /tmp/gpg-batch
             KEY_ID="$(gpg --list-secret-keys --with-colons | awk -F: '/^sec:/ {print $5; exit}')"

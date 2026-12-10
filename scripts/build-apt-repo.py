@@ -15,6 +15,7 @@ import io
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import tarfile
 
@@ -36,6 +37,31 @@ CANONICAL_FIELD_ORDER = [
 ]
 
 
+def decompress_zstd_bytes(payload: bytes) -> bytes:
+    try:
+        from compression import zstd as py_zstd  # type: ignore[import-not-found]
+
+        return py_zstd.decompress(payload)
+    except Exception:
+        pass
+    try:
+        import zstandard  # type: ignore[import-not-found]
+
+        return zstandard.ZstdDecompressor().decompress(payload)
+    except Exception:
+        pass
+    if shutil.which("zstd"):
+        proc = subprocess.run(
+            ["zstd", "-dc"],
+            input=payload,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True,
+        )
+        return proc.stdout
+    raise RuntimeError("control.tar.zst requires 'zstd' CLI or Python zstd module")
+
+
 def extract_deb_control_text(deb_path: pathlib.Path) -> str:
     with open(deb_path, "rb") as f:
         magic = f.read(8)
@@ -55,20 +81,39 @@ def extract_deb_control_text(deb_path: pathlib.Path) -> str:
                 f.read(1)
 
             if name.startswith("control.tar"):
-                mode = "r:*"
-                if name.endswith(".gz"):
-                    mode = "r:gz"
-                elif name.endswith(".xz"):
-                    mode = "r:xz"
-                elif name.endswith(".bz2"):
-                    mode = "r:bz2"
-                with tarfile.open(fileobj=io.BytesIO(payload), mode=mode) as tf:
-                    for member in tf.getmembers():
-                        clean = member.name.lstrip("./")
-                        if clean == "control":
-                            extracted = tf.extractfile(member)
-                            if extracted is not None:
-                                return extracted.read().decode("utf-8", "replace")
+                try:
+                    tar_payload = payload
+                    mode = "r:*"
+                    if name.endswith(".zst") or payload[:4] == b"\x28\xb5\x2f\xfd":
+                        tar_payload = decompress_zstd_bytes(payload)
+                        mode = "r:"
+                    elif name.endswith(".gz"):
+                        mode = "r:gz"
+                    elif name.endswith(".xz"):
+                        mode = "r:xz"
+                    elif name.endswith(".bz2"):
+                        mode = "r:bz2"
+                    with tarfile.open(fileobj=io.BytesIO(tar_payload), mode=mode) as tf:
+                        for member in tf.getmembers():
+                            clean = member.name.lstrip("./")
+                            if clean == "control":
+                                extracted = tf.extractfile(member)
+                                if extracted is not None:
+                                    return extracted.read().decode("utf-8", "replace")
+                except (tarfile.TarError, RuntimeError):
+                    if not shutil.which("dpkg-deb"):
+                        raise
+                    break
+
+    if shutil.which("dpkg-deb"):
+        proc = subprocess.run(
+            ["dpkg-deb", "-f", str(deb_path)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True,
+        )
+        return proc.stdout.decode("utf-8", "replace")
+
     raise ValueError(f"No DEBIAN/control member found inside {deb_path}")
 
 
