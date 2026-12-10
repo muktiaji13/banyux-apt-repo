@@ -1,0 +1,67 @@
+{
+  "origin": "BANYUX",
+  "label": "BANYUX Official APT Repository",
+  "suite": "stable",
+  "codename": "stable",
+  "architectures": ["amd64"],
+  "components": ["main"],
+  "repo_url": "https://muktiaji13.github.io/banyux-apt-repo",
+  "packages": [
+    {
+      "package": "banyux-app-hub",
+      "github_repo": "muktiaji13/banyux-app-hub",
+      "desktop_id": "org.banyux.AppHub",
+      "binary": "banyux-app-hub",
+      "local_dir": "banyux-app-hub"
+    },
+    {
+      "package": "banyux-browser",
+      "github_repo": "muktiaji13/banyux-browser",
+      "desktop_id": "org.banyux.Browser",
+      "binary": "banyux-browser",
+      "local_dir": "banyux-browser"
+    },
+    {
+      "package": "banyux-control-center",
+      "github_repo": "muktiaji13/banyux-control-center",
+      "desktop_id": "org.banyux.ControlCenter",
+      "binary": "banyux-control-center",
+      "local_dir": "banyux-control-center"
+    },
+    {
+      "package": "banyux-desktop-remote",
+      "github_repo": "muktiaji13/banyux-desktop-remote",
+      "desktop_id": "org.banyux.DesktopRemote",
+      "binary": "banyux-remote-gtk",
+      "local_dir": "banyux-desktop-remote"
+    },
+    {
+      "package": "banyux-files",
+      "github_repo": "muktiaji13/banyux-file-manager",
+      "desktop_id": "org.banyux.FileManager",
+      "binary": "banyux-files",
+      "local_dir": "banyux-file-manager"
+    },
+    {
+      "package": "banyux-flow",
+      "github_repo": "muktiaji13/banyux-flow",
+      "desktop_id": "org.banyux.Flow",
+      "binary": "banyux-flow",
+      "local_dir": "banyux-flow"
+    },
+    {
+      "package": "banyux-quick-action",
+      "github_repo": "muktiaji13/banyux-quick-action",
+      "desktop_id": "org.banyux.QuickAction",
+      "binary": "banyux-quick-action",
+      "local_dir": "banyux-quick-action"
+    },
+    {
+      "package": "banyux-terminal",
+      "github_repo": "muktiaji13/banyux-terminal",
+      "desktop_id": "org.banyux.Terminal",
+      "binary": "banyux-terminal",
+      "local_dir": "banyux-terminal"
+    }
+  ]
+}

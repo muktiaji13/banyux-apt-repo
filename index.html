@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BANYUX Official APT Repository</title>
+  <style>
+    body {
+      background: #0B0F17;
+      color: #F1F5F9;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+    .badge {
+      display: inline-block;
+      background: #172554;
+      color: #38BDF8;
+      border: 1px solid #2563EB;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1E293B;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin: 18px 0;
+    }
+    pre {
+      background: #070A10;
+      border: 1px solid #1E293B;
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      color: #38BDF8;
+      font-size: 13px;
+    }
+    code { font-family: "JetBrains Mono", monospace; }
+    h1 { margin-top: 10px; color: #F8FAFC; }
+    h2 { color: #93C5FD; font-size: 18px; margin-top: 0; }
+    ul { padding-left: 20px; color: #CBD5E1; }
+  </style>
+</head>
+<body>
+  <span class="badge">BANYUX OS ECOSYSTEM</span>
+  <h1>BANYUX Official APT Repository</h1>
+  <p>Official Debian/Ubuntu (<code>amd64</code>) APT repository serving native Rust + GTK4 desktop applications for <strong>BANYUX OS</strong>, Ubuntu 24.04 LTS+, Debian 12+, and Linux Mint 22+.</p>
+
+  <div class="card">
+    <h2>1. Add Repository (One Command)</h2>
+    <pre><code>curl -fsSL https://muktiaji13.github.io/banyux-apt-repo/install-repo.sh | sudo bash</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>2. Install &amp; Update via BANYUX App Hub or APT</h2>
+    <pre><code>sudo apt update
+sudo apt install -y banyux-app-hub banyux-browser banyux-files banyux-terminal \
+  banyux-flow banyux-control-center banyux-quick-action banyux-desktop-remote</code></pre>
+    <p>Once installed, open <strong>BANYUX App Hub -> Updates</strong> anytime to check and apply new releases in one click.</p>
+  </div>
+
+  <div class="card">
+    <h2>Included Packages</h2>
+    <ul>
+      <li><code>banyux-app-hub</code> - Native Linux App Store &amp; Package Updater (APT, Flatpak, Pacman, BANYUX Releases)</li>
+      <li><code>banyux-browser</code> - Chromium/CEF Desktop Web Browser with BANYUX UI &amp; MV3 Extensions</li>
+      <li><code>banyux-files</code> (provides <code>banyux-file-manager</code>) - Dolphin-inspired Dual-Pane GTK4 File Manager</li>
+      <li><code>banyux-terminal</code> - High-performance PTY Native GTK4 Terminal Emulator</li>
+      <li><code>banyux-flow</code> - Visual Node-Based Workflow Automation Platform powered by MukutistSh</li>
+      <li><code>banyux-control-center</code> - BANYUX System Settings &amp; Hardware Performance Tuner</li>
+      <li><code>banyux-quick-action</code> - Instant Desktop Command Launcher &amp; Workflow Runner</li>
+      <li><code>banyux-desktop-remote</code> - Low-latency Encrypted Desktop &amp; Android Remote Control</li>
+    </ul>
+  </div>
+</body>
+</html>
