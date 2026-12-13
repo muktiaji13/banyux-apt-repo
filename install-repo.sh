@@ -23,13 +23,13 @@ mkdir -p /usr/share/keyrings /etc/apt/sources.list.d
 TMP_KEY="$(mktemp)"
 trap 'rm -f "${TMP_KEY}"' EXIT
 
-if curl -fsSL "${REPO_URL}/banyux-archive-keyring.gpg" -o "${TMP_KEY}" 2>/dev/null && [[ -s "${TMP_KEY}" ]]; then
+if curl -fsSL "${REPO_URL}/banyux-archive-keyring.gpg" -o "${TMP_KEY}" && [[ -s "${TMP_KEY}" ]]; then
     install -m 0644 "${TMP_KEY}" "${KEYRING_PATH}"
     echo "deb [arch=amd64 signed-by=${KEYRING_PATH}] ${REPO_URL} stable main" > "${LIST_PATH}"
     echo "[BANYUX APT] Installed GPG keyring to ${KEYRING_PATH}"
 else
-    echo "deb [arch=amd64 trusted=yes] ${REPO_URL} stable main" > "${LIST_PATH}"
-    echo "[BANYUX APT] Configured APT source at ${LIST_PATH}"
+    echo "Error: Failed to download official BANYUX archive GPG keyring; refusing insecure trusted=yes APT source." >&2
+    exit 1
 fi
 chmod 0644 "${LIST_PATH}"
 

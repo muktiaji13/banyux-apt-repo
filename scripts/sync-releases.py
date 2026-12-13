@@ -46,6 +46,13 @@ def sha256_of(path: pathlib.Path) -> str:
     return h.hexdigest()
 
 
+def verify_deb_magic(path: pathlib.Path) -> None:
+    with open(path, "rb") as f:
+        magic = f.read(8)
+    if magic != b"!<arch>\n":
+        raise RuntimeError(f"{path.name} is not a valid Debian ar archive")
+
+
 def parse_sha256sums(text: str) -> dict[str, str]:
     mapping: dict[str, str] = {}
     for line in text.splitlines():
@@ -98,6 +105,7 @@ def main() -> int:
             if local_debs:
                 pool_dir.mkdir(parents=True, exist_ok=True)
                 for deb in local_debs:
+                    verify_deb_magic(deb)
                     dst = pool_dir / deb.name
                     shutil.copy2(deb, dst)
                     print(f"[LOCAL] {pkg_name}: {dst.name} ({dst.stat().st_size} bytes)")
@@ -111,16 +119,17 @@ def main() -> int:
             if isinstance(rel, dict):
                 assets = rel.get("assets", [])
                 deb_assets = [a for a in assets if str(a.get("name", "")).endswith(".deb")]
-                sum_asset = next(
-                    (
-                        a
-                        for a in assets
-                        if str(a.get("name", "")) in ("SHA256SUMS", "SHA256SUMS.txt")
-                    ),
-                    None,
-                )
-                expected_hashes: dict[str, str] = {}
-                if sum_asset:
+                if deb_assets:
+                    sum_asset = next(
+                        (
+                            a
+                            for a in assets
+                            if str(a.get("name", "")) in ("SHA256SUMS", "SHA256SUMS.txt")
+                        ),
+                        None,
+                    )
+                    if not sum_asset:
+                        raise RuntimeError(f"{gh_repo}: release is missing SHA256SUMS manifest")
                     req = urllib.request.Request(
                         sum_asset["browser_download_url"],
                         headers={"User-Agent": "banyux-apt-repo-sync/1.0"},
@@ -128,22 +137,27 @@ def main() -> int:
                     with urllib.request.urlopen(req, timeout=30) as sresp:
                         expected_hashes = parse_sha256sums(sresp.read().decode("utf-8", "replace"))
 
-                for asset in deb_assets:
-                    aname = asset["name"]
-                    dst = pool_dir / aname
-                    download_file(asset["browser_download_url"], dst)
-                    actual_sha = sha256_of(dst)
-                    exp = expected_hashes.get(aname)
-                    if exp and exp != actual_sha:
-                        dst.unlink(missing_ok=True)
-                        raise RuntimeError(
-                            f"SHA-256 mismatch for {aname}: expected {exp}, got {actual_sha}"
+                    for asset in deb_assets:
+                        aname = os.path.basename(str(asset["name"]))
+                        exp = expected_hashes.get(aname)
+                        if not exp:
+                            raise RuntimeError(
+                                f"{gh_repo}: SHA256SUMS missing entry for {aname}"
+                            )
+                        dst = pool_dir / aname
+                        download_file(asset["browser_download_url"], dst)
+                        actual_sha = sha256_of(dst)
+                        if exp != actual_sha:
+                            dst.unlink(missing_ok=True)
+                            raise RuntimeError(
+                                f"SHA-256 mismatch for {aname}: expected {exp}, got {actual_sha}"
+                            )
+                        verify_deb_magic(dst)
+                        print(
+                            f"[GITHUB] {gh_repo} ({rel.get('tag_name')}): {aname} ({dst.stat().st_size} bytes, sha256={actual_sha[:12]}..)"
                         )
-                    print(
-                        f"[GITHUB] {gh_repo} ({rel.get('tag_name')}): {aname} ({dst.stat().st_size} bytes, sha256={actual_sha[:12]}..)"
-                    )
-                    got_remote = True
-                    synced_count += 1
+                        got_remote = True
+                        synced_count += 1
         except urllib.error.HTTPError as exc:
             print(f"[WARN] {gh_repo}: GitHub release lookup returned HTTP {exc.code}", file=sys.stderr)
         except Exception as exc:
@@ -154,6 +168,7 @@ def main() -> int:
             if local_debs:
                 pool_dir.mkdir(parents=True, exist_ok=True)
                 for deb in local_debs:
+                    verify_deb_magic(deb)
                     dst = pool_dir / deb.name
                     shutil.copy2(deb, dst)
                     print(f"[LOCAL-FALLBACK] {pkg_name}: {dst.name} ({dst.stat().st_size} bytes)")
