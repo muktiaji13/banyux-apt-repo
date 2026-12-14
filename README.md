@@ -4,17 +4,17 @@ Automated Debian/Ubuntu (`amd64`) APT repository aggregator and GitHub Pages pub
 
 ## Included Official Packages
 
-| APT Package | GitHub Source Repository | Desktop ID | Description |
-| :--- | :--- | :--- | :--- |
-| `banyux-app-hub` | `muktiaji13/banyux-app-hub` | `org.banyux.AppHub` | Native Linux App Store & Package Updater |
-| `banyux-browser` | `muktiaji13/banyux-browser` | `org.banyux.Browser` | Chromium/CEF Desktop Web Browser |
-| `banyux-rust-browser` | `muktiaji13/banyux-rust-browser` | `org.banyux.RustBrowser` | Lightweight Pure-Rust Desktop Web Browser (Beta) |
-| `banyux-files` | `muktiaji13/banyux-file-manager` | `org.banyux.FileManager` | Dual-Pane Native GTK4 File Manager (`Provides: banyux-file-manager`) |
-| `banyux-terminal` | `muktiaji13/banyux-terminal` | `org.banyux.Terminal` | Fast Native PTY GTK4 Terminal Emulator |
-| `banyux-flow` | `muktiaji13/banyux-flow` | `org.banyux.Flow` | Visual Workflow Automation Platform (MukutistSh Runtime) |
-| `banyux-control-center` | `muktiaji13/banyux-control-center` | `org.banyux.ControlCenter` | System Control Center & Performance Tuner |
-| `banyux-quick-action` | `muktiaji13/banyux-quick-action` | `org.banyux.QuickAction` | Instant Desktop Command & Action Launcher |
-| `banyux-desktop-remote` | `muktiaji13/banyux-desktop-remote` | `org.banyux.DesktopRemote` | Low-Latency Encrypted Desktop & Android Remote |
+| APT Package | Latest Version | GitHub Source Repository | Desktop ID | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| `banyux-app-hub` | `0.1.4` | `muktiaji13/banyux-app-hub` | `org.banyux.AppHub` | Native Linux App Store & Package Updater |
+| `banyux-browser` | `0.1.2` | `muktiaji13/banyux-browser` | `org.banyux.Browser` | Chromium/CEF Desktop Web Browser |
+| `banyux-rust-browser` | `0.1.2` | `muktiaji13/banyux-rust-browser` | `org.banyux.RustBrowser` | Lightweight Pure-Rust Desktop Web Browser (Beta) |
+| `banyux-files` | `0.1.2` | `muktiaji13/banyux-file-manager` | `org.banyux.FileManager` | Dual-Pane Native GTK4 File Manager (`Provides: banyux-file-manager`) |
+| `banyux-terminal` | `0.1.3` | `muktiaji13/banyux-terminal` | `org.banyux.Terminal` | Fast Native PTY GTK4 Terminal Emulator |
+| `banyux-flow` | `0.1.2` | `muktiaji13/banyux-flow` | `org.banyux.Flow` | Visual Workflow Automation Platform (MukutistSh Runtime) |
+| `banyux-control-center` | `0.2.3` | `muktiaji13/banyux-control-center` | `org.banyux.ControlCenter` | System Control Center & Performance Tuner |
+| `banyux-quick-action` | `0.1.3` | `muktiaji13/banyux-quick-action` | `org.banyux.QuickAction` | Instant Desktop Command & Action Launcher |
+| `banyux-desktop-remote` | `0.1.3` | `muktiaji13/banyux-desktop-remote` | `org.banyux.DesktopRemote` | Low-Latency Encrypted Desktop & Android Remote |
 
 ---
 
