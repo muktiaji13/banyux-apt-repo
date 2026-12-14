@@ -36,6 +36,11 @@
       "local_dir": "banyux-control-center"
     },
     {
+      "package": "banyux-desktop-base",
+      "github_repo": "muktiaji13/banyux-os",
+      "local_dir": "banyux-os"
+    },
+    {
       "package": "banyux-desktop-remote",
       "github_repo": "muktiaji13/banyux-desktop-remote",
       "desktop_id": "org.banyux.DesktopRemote",
