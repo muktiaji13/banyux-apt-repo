@@ -8,6 +8,7 @@ Automated Debian/Ubuntu (`amd64`) APT repository aggregator and GitHub Pages pub
 | :--- | :--- | :--- | :--- |
 | `banyux-app-hub` | `muktiaji13/banyux-app-hub` | `org.banyux.AppHub` | Native Linux App Store & Package Updater |
 | `banyux-browser` | `muktiaji13/banyux-browser` | `org.banyux.Browser` | Chromium/CEF Desktop Web Browser |
+| `banyux-rust-browser` | `muktiaji13/banyux-rust-browser` | `org.banyux.RustBrowser` | Lightweight Pure-Rust Desktop Web Browser (Beta) |
 | `banyux-files` | `muktiaji13/banyux-file-manager` | `org.banyux.FileManager` | Dual-Pane Native GTK4 File Manager (`Provides: banyux-file-manager`) |
 | `banyux-terminal` | `muktiaji13/banyux-terminal` | `org.banyux.Terminal` | Fast Native PTY GTK4 Terminal Emulator |
 | `banyux-flow` | `muktiaji13/banyux-flow` | `org.banyux.Flow` | Visual Workflow Automation Platform (MukutistSh Runtime) |
@@ -21,8 +22,8 @@ Automated Debian/Ubuntu (`amd64`) APT repository aggregator and GitHub Pages pub
 
 ```bash
 curl -fsSL https://muktiaji13.github.io/banyux-apt-repo/install-repo.sh | sudo bash
-sudo apt install -y banyux-app-hub banyux-browser banyux-files banyux-terminal \
-  banyux-flow banyux-control-center banyux-quick-action banyux-desktop-remote
+sudo apt install -y banyux-app-hub banyux-browser banyux-rust-browser banyux-files \
+  banyux-terminal banyux-flow banyux-control-center banyux-quick-action banyux-desktop-remote
 ```
 
 Once added, new `.deb` packages published to `muktiaji13/banyux-*` GitHub Releases sync into this APT repository and appear in **BANYUX App Hub -> Updates** (`sudo apt update && sudo apt upgrade`).
