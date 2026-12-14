@@ -1,6 +1,6 @@
 # BANYUX Official APT Repository (`banyux-apt-repo`)
 
-Automated Debian/Ubuntu (`amd64`) APT repository aggregator and GitHub Pages publisher for the entire **BANYUX OS** native desktop application suite.
+Automated Debian/Ubuntu (`amd64`) APT repository aggregator and GitHub Pages publisher for **BANYUX OS** native desktop applications.
 
 ## Included Official Packages
 
@@ -25,7 +25,7 @@ sudo apt install -y banyux-app-hub banyux-browser banyux-files banyux-terminal \
   banyux-flow banyux-control-center banyux-quick-action banyux-desktop-remote
 ```
 
-Once added, every new `.deb` published to any `muktiaji13/banyux-*` GitHub Release is automatically synced into this APT repository and surfaces in **BANYUX App Hub -> Updates** (`sudo apt update && sudo apt upgrade`).
+Once added, new `.deb` packages published to `muktiaji13/banyux-*` GitHub Releases sync into this APT repository and appear in **BANYUX App Hub -> Updates** (`sudo apt update && sudo apt upgrade`).
 
 ---
 
