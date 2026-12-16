@@ -11,7 +11,7 @@ Automated Debian/Ubuntu (`amd64`) APT repository aggregator and GitHub Pages pub
 | `banyux-rust-browser` | `0.1.2` | `muktiaji13/banyux-rust-browser` | `org.banyux.RustBrowser` | Lightweight Pure-Rust Desktop Web Browser (Beta) |
 | `banyux-files` | `0.1.2` | `muktiaji13/banyux-file-manager` | `org.banyux.FileManager` | Dual-Pane Native GTK4 File Manager (`Provides: banyux-file-manager`) |
 | `banyux-terminal` | `0.1.3` | `muktiaji13/banyux-terminal` | `org.banyux.Terminal` | Fast Native PTY GTK4 Terminal Emulator |
-| `banyux-flow` | `0.1.2` | `muktiaji13/banyux-flow` | `org.banyux.Flow` | Visual Workflow Automation Platform (MukutistSh Runtime) |
+| `banyux-flow` | `0.1.3` | `muktiaji13/banyux-flow` | `org.banyux.Flow` | Visual Workflow Automation Platform (MukutistSh Runtime) |
 | `banyux-control-center` | `0.2.3` | `muktiaji13/banyux-control-center` | `org.banyux.ControlCenter` | System Control Center & Performance Tuner |
 | `banyux-quick-action` | `0.1.3` | `muktiaji13/banyux-quick-action` | `org.banyux.QuickAction` | Instant Desktop Command & Action Launcher |
 | `banyux-desktop-remote` | `0.1.3` | `muktiaji13/banyux-desktop-remote` | `org.banyux.DesktopRemote` | Low-Latency Encrypted Desktop & Android Remote |
